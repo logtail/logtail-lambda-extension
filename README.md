@@ -13,7 +13,7 @@ $ curl -fsSLO https://github.com/logtail/logtail-lambda-extension/releases/lates
 $ aws lambda publish-layer-version \
       --layer-name "logtail-lambda-extension" \
       --zip-file "fileb://logtail-lambda-extension.zip" \
-      --compatible-runtimes nodejs22.x nodejs24.x \
+      --compatible-runtimes nodejs22.x nodejs24.x nodejs26.x \
       --compatible-architectures x86_64 arm64
 ```
 

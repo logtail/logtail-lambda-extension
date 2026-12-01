@@ -98,7 +98,7 @@ jobs:
           repository = os.environ['GITHUB_REPOSITORY']
           page = open('docs.html', encoding='utf-8').read()
           blocks = [(language, html.unescape(re.sub(r'<[^>]+>', '', code)).strip())
-                    for language, code in re.findall(r"<pre class='highlight language-(\w+)'><code>(.*?)</code></pre>", page, re.S)]
+                    for language, code in re.findall(r"<pre class='(?:[^']* )?language-(\w+)'><code[^>]*>(.*?)</code></pre>", page, re.S)]
           ROLES = ['Node.js install', 'Node.js environment variables', 'Node.js logging', 'Python install', 'Python setup', 'Python logging']
           LANGUAGES = ['bash', 'text', 'js', 'bash', 'python', 'python']
           if [language for language, _ in blocks] != LANGUAGES:

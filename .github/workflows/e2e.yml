@@ -537,8 +537,10 @@ jobs:
                   sys.exit(f"::error::SQL API on {env['CONNECT_HOST']} answered HTTP {error.code}: {body[:300]}")
 
           # The collection belongs to this job's source alone, so apart from the warm-up lines every row is the function's.
+          # The nodejs26.x runtime itself logs one "[tls-profile] applied …" line on a cold start, which is left out too.
           QUERY = (f"SELECT toUnixTimestamp64Milli(dt) AS dt_ms, toUnixTimestamp64Milli(ingest_time) AS ingest_ms, raw "
-                   f"FROM remote({env['COLLECTION']}_logs) WHERE position(raw, 'e2e warm-up run_id=') = 0 ORDER BY dt, _insert_index")
+                   f"FROM remote({env['COLLECTION']}_logs) WHERE position(raw, 'e2e warm-up run_id=') = 0 "
+                   f"AND position(raw, '[tls-profile] applied ') = 0 ORDER BY dt, _insert_index")
           last_returned = invocations[-1]['returned_at']
           deadline = time.time() + int(env['READBACK_SECONDS'])
           while True:
